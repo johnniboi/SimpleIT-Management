@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Items - Inventory System</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Inventory System</div>
+        <ul class="nav-menu">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/add-inventory">Add Inventory</a></li>
+            <li><a href="/assign-items" class="active">Assign Items</a></li>
+        </ul>
+        <div class="nav-user">
+            <span>👤 <%= admin.fullName %> (Admin)</span>
+            <a href="/logout" class="btn btn-secondary btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Assign Items</h1>
+            <p>Assign equipment to users and track assignments</p>
+        </div>
+
+        <div class="form-card">
+            <h2>New Assignment</h2>
+            <form method="POST" action="/assign-items">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inventoryId">Select Item *</label>
+                        <select id="inventoryId" name="inventoryId" required>
+                            <option value="">Choose an available item</option>
+                            <% availableItems.forEach(function(item) { %>
+                                <option value="<%= item.InventoryID %>">
+                                    <%= item.ItemName %> - <%= item.Model || 'N/A' %> 
+                                    <% if (item.SerialNumber) { %>(SN: <%= item.SerialNumber %>)<% } %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userName">User Name *</label>
+                        <input type="text" id="userName" name="userName" required placeholder="e.g., John Doe">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ticketNumber">Ticket Number</label>
+                        <input type="text" id="ticketNumber" name="ticketNumber" placeholder="e.g., TICK-12345">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="2" placeholder="Assignment notes..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Assign Item</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-card">
+            <h2>Active Assignments</h2>
+            <% if (activeAssignments && activeAssignments.length > 0) { %>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Serial Number</th>
+                                <th>Assigned To</th>
+                                <th>Assigned Date</th>
+                                <th>Ticket</th>
+                                <th>Assigned By</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% activeAssignments.forEach(function(assignment) { %>
+                                <tr>
+                                    <td><strong><%= assignment.ItemName %></strong></td>
+                                    <td><%= assignment.SerialNumber || 'N/A' %></td>
+                                    <td><%= assignment.UserName %></td>
+                                    <td><%= new Date(assignment.AssignedDate).toLocaleDateString() %></td>
+                                    <td><%= assignment.TicketNumber || 'N/A' %></td>
+                                    <td><%= assignment.AssignedBy || 'N/A' %></td>
+                                    <td>
+                                        <form method="POST" action="/return-item" style="display:inline;">
+                                            <input type="hidden" name="assignmentId" value="<%= assignment.AssignmentID %>">
+                                            <button type="submit" class="btn btn-sm btn-success" 
+                                                    onclick="return confirm('Mark this item as returned?')">
+                                                Return Item
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <p class="text-muted">No active assignments.</p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

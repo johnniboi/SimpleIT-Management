@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Inventory System</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Inventory System</div>
+        <ul class="nav-menu">
+            <li><a href="/dashboard" class="active">Dashboard</a></li>
+            <li><a href="/add-inventory">Add Inventory</a></li>
+            <li><a href="/assign-items">Assign Items</a></li>
+        </ul>
+        <div class="nav-user">
+            <span>👤 <%= admin.fullName %> (Admin)</span>
+            <a href="/logout" class="btn btn-secondary btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Dashboard</h1>
+            <p>Overview of inventory system</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card stat-primary">
+                <div class="stat-icon">📦</div>
+                <div class="stat-content">
+                    <h3><%= overallStats.TotalItems || 0 %></h3>
+                    <p>Total Items</p>
+                </div>
+            </div>
+            
+            <div class="stat-card stat-success">
+                <div class="stat-icon">✓</div>
+                <div class="stat-content">
+                    <h3><%= overallStats.AvailableItems || 0 %></h3>
+                    <p>Available</p>
+                </div>
+            </div>
+            
+            <div class="stat-card stat-warning">
+                <div class="stat-icon">📤</div>
+                <div class="stat-content">
+                    <h3><%= overallStats.AssignedItems || 0 %></h3>
+                    <p>Assigned</p>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h2>Items by Category</h2>
+                <% if (categoryStats && categoryStats.length > 0) { %>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Total</th>
+                                <th>Available</th>
+                                <th>Assigned</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% categoryStats.forEach(function(cat) { %>
+                                <tr>
+                                    <td><strong><%= cat.CategoryName %></strong></td>
+                                    <td><span class="badge badge-primary"><%= cat.ItemCount %></span></td>
+                                    <td><span class="badge badge-success"><%= cat.Available %></span></td>
+                                    <td><span class="badge badge-warning"><%= cat.Assigned %></span></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p class="text-muted">No items in inventory yet.</p>
+                <% } %>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Items by Area</h2>
+                <% if (areaStats && areaStats.length > 0) { %>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Area</th>
+                                <th>Total</th>
+                                <th>Available</th>
+                                <th>Assigned</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% areaStats.forEach(function(area) { %>
+                                <tr>
+                                    <td><strong><%= area.Area %></strong></td>
+                                    <td><span class="badge badge-primary"><%= area.ItemCount %></span></td>
+                                    <td><span class="badge badge-success"><%= area.Available %></span></td>
+                                    <td><span class="badge badge-warning"><%= area.Assigned %></span></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p class="text-muted">No area data available yet.</p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
